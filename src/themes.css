@@ -1,0 +1,46 @@
+/* Patterns are static CSS gradients: no images, blur or looping animation, so weak devices stay smooth. */
+:root { --bg: transparent; --pattern: none; --size: auto; --pop: #3d4153; --bar: #2f2748; --felt: #2c292e; --wood: #4a2e1d; }
+:root[data-theme="night"] { --accent: #9fb2ff; --bg: #12162f; --pop: #232a52; --bar: #1d2450; --felt: #1b2247; --wood: #2b3263;
+  --pattern: radial-gradient(#fff5 1px, transparent 1.5px), radial-gradient(#9fb2ff44 1px, transparent 2px); --size: 46px 46px, 73px 73px; }
+:root[data-theme="grimoire"] { --accent: #e8bd6a; --bg: #241913; --pop: #3b2a20; --bar: #38251a; --felt: #33241b; --wood: #5a3a20;
+  --pattern: repeating-linear-gradient(45deg, #e8bd6a0d 0 1px, transparent 1px 14px), repeating-linear-gradient(-45deg, #e8bd6a0d 0 1px, transparent 1px 14px); }
+:root[data-theme="forest"] { --accent: #8edc9d; --bg: #0f2119; --pop: #1c3a2c; --bar: #173426; --felt: #173b29; --wood: #3e3320;
+  --pattern: radial-gradient(circle at 0 100%, transparent 14px, #8edc9d12 15px, transparent 16px); --size: 28px 28px; }
+:root[data-theme="abyss"] { --accent: #66d9e8; --bg: #081d28; --pop: #103444; --bar: #0c2f40; --felt: #0d3342; --wood: #1d4750;
+  --pattern: radial-gradient(circle at 50% 100%, transparent 11px, #66d9e814 12px, transparent 13px); --size: 30px 18px; }
+:root[data-theme="ember"] { --accent: #ff9d5c; --bg: #210f0e; --pop: #3d1d19; --bar: #3d1814; --felt: #331614; --wood: #3a2a26;
+  --pattern: repeating-linear-gradient(135deg, #ff9d5c0d 0 8px, transparent 8px 20px); }
+:root[data-theme="sakura"] { --accent: #ffa8cb; --bg: #2a1724; --pop: #482a3f; --bar: #46233a; --felt: #3f2336; --wood: #6b4150;
+  --pattern: radial-gradient(#ffa8cb24 3px, transparent 4px), radial-gradient(#ffa8cb14 5px, transparent 6px); --size: 34px 34px, 57px 57px; }
+
+body:not(.dice-overlay-page) { background-color: var(--bg); background-image: var(--pattern); background-size: var(--size); }
+:root:not([data-theme="owlbear"]) body:not(.dice-overlay-page) { min-height: 100vh; }
+
+main { gap: 14px; padding: clamp(10px, 4vw, 16px); }
+.card { gap: 12px; border: 1px solid var(--line); }
+.tabs { overflow-x: auto; scrollbar-width: none; }
+.tabs button { flex: none; white-space: nowrap; }
+button { touch-action: manipulation; transition: background-color .15s, transform .1s; }
+button:active:not(:disabled) { transform: scale(.96); }
+button.tray-roll:active:not(:disabled) { transform: translate(-50%, -50%) scale(.96); }
+button.tray-close:active:not(:disabled) { transform: translateX(-50%) scale(.96); }
+button.primary, button[aria-pressed="true"].wide { box-shadow: inset 0 0 0 1px var(--accent); }
+.dice-bar { background: var(--bar); }
+.dice-pop { background: var(--pop); }
+.tray-felt { background: radial-gradient(ellipse at 50% 38%, var(--felt), #141216); }
+.tray-frame { background: repeating-linear-gradient(92deg, #0003 0 2px, transparent 2px 7px), linear-gradient(135deg, var(--wood), #1d130e 60%, var(--wood)); }
+
+.themes summary { cursor: pointer; list-style: none; width: fit-content; margin-left: auto; padding: 6px 12px; border-radius: 999px; background: var(--fill); font-size: 13px; }
+.themes h3 { margin: 12px 0 8px; font-size: 13px; }
+.theme-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; }
+.theme-grid button { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 6px 8px; font-size: 12px; text-align: left; }
+.theme-grid button[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--accent); }
+.theme-grid i { flex: none; width: 18px; height: 18px; border-radius: 6px; border: 2px solid #fff8; }
+
+@media (pointer: coarse) {
+  .tabs button, .segmented button, .footer button { min-height: 40px; }
+  .step { width: 30px; height: 30px; }
+  .field { font-size: 16px; } /* stops iOS zooming on focus */
+  .num-field { width: 44px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
